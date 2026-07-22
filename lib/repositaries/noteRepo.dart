@@ -67,4 +67,18 @@ class NoteRepository {
   Note? getNote(String id) {
     return box.get(id);
   }
+
+  Future<void> saveNote(Note note) async {
+    await box.put(note.id, note);
+  }
+
+  Future<void> markAsSynced(Note note) async {
+    note.syncStatus = 0;
+    await note.save();
+  }
+
+  Future<void> markAsConflict(Note note) async {
+    note.syncStatus = 2;
+    await note.save();
+  }
 }

@@ -72,7 +72,9 @@ class ApiService {
   }
 
   Future<void> upsert(Note note) async {
-    if (await noteExists(note.id)) {
+    final exists = await noteExists(note.id);
+
+    if (exists) {
       await updateNote(note);
     } else {
       await createNote(note);

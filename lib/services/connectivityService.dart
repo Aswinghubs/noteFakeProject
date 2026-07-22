@@ -7,22 +7,22 @@ class ConnectivityService {
 
   StreamSubscription<List<ConnectivityResult>>? _subscription;
 
-  Function(bool isOnline)? onStatusChanged;
-
-  Future<bool> isOnline() async {
-    final result = await _connectivity.checkConnectivity();
-
-    return !result.contains(ConnectivityResult.none);
-  }
+  Function(bool online)? onStatusChanged;
 
   void startListening() {
-    _subscription = _connectivity.onConnectivityChanged.listen((result) {
-      final online = !result.contains(ConnectivityResult.none);
+    _subscription = _connectivity.onConnectivityChanged.listen((results) {
+      final online = !results.contains(ConnectivityResult.none);
 
       if (onStatusChanged != null) {
         onStatusChanged!(online);
       }
     });
+  }
+
+  Future<bool> isConnected() async {
+    final results = await _connectivity.checkConnectivity();
+
+    return !results.contains(ConnectivityResult.none);
   }
 
   void dispose() {
