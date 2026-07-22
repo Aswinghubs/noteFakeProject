@@ -1,0 +1,41 @@
+{
+  "notes": [
+    {
+      "id": "HnE4BOLSbqc",
+      "title": "test",
+      "body": "new test",
+      "updatedAt": "2026-07-22T15:46:10.955746",
+      "syncStatus": 1,
+      "isDeleted": false,
+      "version": 1
+    },
+    {
+      "id": "T5WUtUs_jb4",
+      "title": "This is my first note",
+      "body": "This is to inform that my name is Aswin",
+      "updatedAt": "2026-07-22T14:00:22.983",
+      "syncStatus": 1,
+      "isDeleted": false,
+      "version": 1
+    },
+    {
+      "id": "Lt4Ld9-UdB4",
+      "title": "hii",
+      "body": "hello",
+      "updatedAt": "2026-07-22T15:42:23.348538",
+      "syncStatus": 1,
+      "isDeleted": false,
+      "version": 1
+    },
+    {
+      "id": "15RCsXlhLc0",
+      "title": "hi my notes",
+      "body": "tester",
+      "updatedAt": "2026-07-22T15:42:00.846445",
+      "syncStatus": 1,
+      "isDeleted": false,
+      "version": 1
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
