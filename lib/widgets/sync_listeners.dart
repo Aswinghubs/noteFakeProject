@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutterproject1/providers/connectivityProvider.dart';
-import 'package:flutterproject1/providers/syncProviders.dart';
+import 'package:flutterproject1/providers/connectivity_provider.dart';
+import 'package:flutterproject1/providers/sync_providers.dart';
 
 class SyncListener extends ConsumerStatefulWidget {
   final Widget child;
@@ -13,29 +13,30 @@ class SyncListener extends ConsumerStatefulWidget {
 }
 
 class _SyncListenerState extends ConsumerState<SyncListener> {
+  late final dynamic _connectivity;
+
   @override
   void initState() {
     super.initState();
 
-    final connectivity = ref.read(connectivityProvider);
+    _connectivity = ref.read(connectivityProvider);
     final syncService = ref.read(syncProvider);
 
-    connectivity.onStatusChanged = (online) async {
+    _connectivity.onStatusChanged = (bool online) async {
       if (online) {
-        debugPrint("Internet Connected");
-
+        debugPrint('Internet Connected');
         await syncService.sync();
       } else {
-        debugPrint("Internet Disconnected");
+        debugPrint('Internet Disconnected');
       }
     };
 
-    connectivity.startListening();
+    _connectivity.startListening();
   }
 
   @override
   void dispose() {
-    ref.read(connectivityProvider).dispose();
+    _connectivity.dispose();
     super.dispose();
   }
 

@@ -22,7 +22,7 @@ class ApiService {
 
       return (response.data as List).map((e) => Note.fromJson(e)).toList();
     } catch (e) {
-      print("Get Notes Error : $e");
+      // print("Get Notes Error : $e");
       return [];
     }
   }
@@ -41,7 +41,7 @@ class ApiService {
     try {
       await dio.post("/notes", data: note.toJson());
     } catch (e) {
-      print("Create Error : $e");
+      // print("Create Error : $e");
     }
   }
 
@@ -49,7 +49,7 @@ class ApiService {
     try {
       await dio.put("/notes/${note.id}", data: note.toJson());
     } catch (e) {
-      print("Update Error : $e");
+      // print("Update Error : $e");
     }
   }
 
@@ -57,7 +57,7 @@ class ApiService {
     try {
       await dio.delete("/notes/$id");
     } catch (e) {
-      print("Delete Error : $e");
+      // print("Delete Error : $e");
     }
   }
 

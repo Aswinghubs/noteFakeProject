@@ -1,4 +1,4 @@
-import 'package:flutterproject1/database/hiveService.dart';
+import 'package:flutterproject1/database/hive_service.dart';
 
 import '../models/note.dart';
 

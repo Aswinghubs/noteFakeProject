@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutterproject1/database/hiveService.dart';
-import 'package:flutterproject1/screens/homeScreens.dart';
-import 'package:flutterproject1/services/apiServices.dart';
-import 'package:flutterproject1/widgets/syncListeners.dart';
+import 'package:flutterproject1/database/hive_service.dart';
+import 'package:flutterproject1/screens/splash_screen.dart';
+import 'package:flutterproject1/widgets/sync_listeners.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await HiveService.init();
-  final api = ApiService();
-  print(await api.getNotes());
+  // final api = ApiService();
+  // print(await api.getNotes());
   runApp(const ProviderScope(child: MyApp()));
 }
 
@@ -23,7 +22,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Offline Notes',
       theme: ThemeData(colorSchemeSeed: Colors.blue, useMaterial3: true),
-      home: const SyncListener(child: HomeScreen()),
+      home: const SyncListener(child: SplashScreen()),
     );
   }
 }

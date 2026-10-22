@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutterproject1/providers/noteProvider.dart';
+import 'package:flutterproject1/providers/note_provider.dart';
 
-import '../models/note.dart';
+import '../../models/note.dart';
 
 class EditNoteScreen extends ConsumerStatefulWidget {
   final Note note;

@@ -1,12 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutterproject1/providers/noteProvider.dart';
-import 'package:flutterproject1/screens/editNoteScreen.dart';
-import 'package:flutterproject1/screens/notScreen.dart';
+import 'package:flutterproject1/providers/note_provider.dart';
+import 'package:flutterproject1/screens/edit_note_screen/.dart';
+import 'package:flutterproject1/screens/not_screen.dart';
 import 'package:intl/intl.dart';
+import 'package:flutterproject1/screens/draw_note_screen.dart';
 
-class HomeScreen extends ConsumerWidget {
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  bool _showNoteOptions = false;
 
   Color getStatusColor(int status) {
     switch (status) {
@@ -39,7 +47,7 @@ class HomeScreen extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final notes = ref.watch(noteProvider);
 
     return Scaffold(
@@ -55,15 +63,97 @@ class HomeScreen extends ConsumerWidget {
         ),
       ),
 
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: const Color(0xff1565C0),
-        child: const Icon(Icons.add, color: Colors.white),
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => const AddNoteScreen()),
-          );
-        },
+      floatingActionButton: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          AnimatedSlide(
+            offset: _showNoteOptions ? Offset.zero : const Offset(0, 0.5),
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOutCubic,
+            child: AnimatedOpacity(
+              opacity: _showNoteOptions ? 1 : 0,
+              duration: const Duration(milliseconds: 180),
+              child: IgnorePointer(
+                ignoring: !_showNoteOptions,
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: FloatingActionButton.extended(
+                    heroTag: 'drawNote',
+                    backgroundColor: const Color(0xff7C4DFF),
+                    foregroundColor: Colors.white,
+                    icon: const Icon(Icons.draw_rounded),
+                    label: const Text('Draw a Note'),
+                    onPressed: () {
+                      setState(() => _showNoteOptions = false);
+
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const DrawNoteScreen(),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          AnimatedSlide(
+            offset: _showNoteOptions ? Offset.zero : const Offset(0, 0.5),
+            duration: const Duration(milliseconds: 180),
+            curve: Curves.easeOutCubic,
+            child: AnimatedOpacity(
+              opacity: _showNoteOptions ? 1 : 0,
+              duration: const Duration(milliseconds: 140),
+              child: IgnorePointer(
+                ignoring: !_showNoteOptions,
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: FloatingActionButton.extended(
+                    heroTag: 'writeNote',
+                    backgroundColor: const Color(0xff00897B),
+                    foregroundColor: Colors.white,
+                    icon: const Icon(Icons.edit_note_rounded),
+                    label: const Text('Write a Note'),
+                    onPressed: () {
+                      setState(() => _showNoteOptions = false);
+
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const AddNoteScreen(),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          // Main animated + button
+          FloatingActionButton(
+            heroTag: 'mainNoteFab',
+            backgroundColor: const Color(0xff1565C0),
+            foregroundColor: Colors.white,
+            tooltip: _showNoteOptions ? 'Close note options' : 'Create a note',
+            onPressed: () {
+              setState(() {
+                _showNoteOptions = !_showNoteOptions;
+              });
+            },
+            child: AnimatedRotation(
+              turns: _showNoteOptions ? 0.125 : 0,
+              duration: const Duration(milliseconds: 220),
+              child: Icon(
+                _showNoteOptions ? Icons.close_rounded : Icons.add_rounded,
+                size: 30,
+              ),
+            ),
+          ),
+        ],
       ),
 
       body: notes.isEmpty
@@ -102,7 +192,7 @@ class HomeScreen extends ConsumerWidget {
                     borderRadius: BorderRadius.circular(18),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.grey.withOpacity(.15),
+                        color: Colors.grey.withValues(alpha: 0.15),
                         blurRadius: 8,
                         offset: const Offset(0, 4),
                       ),
@@ -144,7 +234,7 @@ class HomeScreen extends ConsumerWidget {
                                 decoration: BoxDecoration(
                                   color: getStatusColor(
                                     note.syncStatus,
-                                  ).withOpacity(.15),
+                                  ).withValues(alpha: 0.15),
                                   borderRadius: BorderRadius.circular(20),
                                 ),
                                 child: Text(
@@ -161,7 +251,9 @@ class HomeScreen extends ConsumerWidget {
                           const SizedBox(height: 12),
 
                           Text(
-                            note.body,
+                            note.body.startsWith(DrawNoteScreen.drawingPrefix)
+                                ? '🎨 Drawing note'
+                                : note.body,
                             maxLines: 3,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(

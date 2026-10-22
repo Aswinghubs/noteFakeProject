@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutterproject1/repositaries/noteRepo.dart';
+import 'package:flutterproject1/repositaries/note_repo.dart';
 import 'package:uuid/uuid.dart';
 
 import '../models/note.dart';

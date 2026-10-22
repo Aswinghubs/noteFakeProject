@@ -1,6 +1,5 @@
-import '../models/note.dart';
-import '../repositaries/noteRepo.dart';
-import 'apiServices.dart';
+import '../repositaries/note_repo.dart';
+import 'api_services.dart';
 
 class SyncService {
   final NoteRepository repository;
@@ -9,9 +8,8 @@ class SyncService {
   SyncService({required this.repository, required this.apiService});
 
   Future<void> sync() async {
-    print("========== SYNC STARTED ==========");
+    // print("========== SYNC STARTED ==========");
 
-    // STEP 1: Upload Pending Notes
     final pendingNotes = repository.getPendingNotes();
 
     for (final note in pendingNotes) {
@@ -26,7 +24,7 @@ class SyncService {
       note.syncStatus = 0;
       await note.save();
 
-      print("${note.title} uploaded");
+      // print("${note.title} uploaded");
     }
 
     final serverNotes = await apiService.getNotes();
@@ -37,9 +35,9 @@ class SyncService {
       if (localNote == null) {
         await repository.addNote(serverNote);
 
-        print("${serverNote.title} downloaded");
+        // print("${serverNote.title} downloaded");
       }
     }
-    print("========== SYNC COMPLETED ==========");
+    // print("========== SYNC COMPLETED ==========");
   }
 }
